@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diff 编辑器 - 代码对比工具</title>
+
+    <!-- Diff2HTML CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/diff2html/bundles/css/diff2html.min.css">
+
+    <!-- Marked.js for Markdown rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.0/github-markdown.min.css">
+
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- 头部工具栏 -->
+        <header class="toolbar">
+            <div class="toolbar-left">
+                <h1 class="title">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Diff 编辑器
+                </h1>
+            </div>
+            <div class="toolbar-right">
+                <button class="btn btn-secondary" id="toggleMarkdownBtn" title="切换 Markdown 渲染">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path
+                            d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+                    </svg>
+                    Markdown
+                </button>
+                <button class="btn btn-secondary" id="clearBtn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                    清空
+                </button>
+                <button class="btn btn-secondary" id="copyBtn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path
+                            d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    复制结果
+                </button>
+                <button class="btn btn-primary" id="compareBtn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    对比差异
+                </button>
+            </div>
+        </header>
+
+        <!-- 编辑器区域 -->
+        <div class="editor-container">
+            <!-- 原始内容编辑器 -->
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">原始内容</h2>
+                    <button class="btn-icon" id="loadSampleOriginal" title="加载示例">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                        </svg>
+                    </button>
+                </div>
+                <textarea class="code-editor" id="originalEditor" placeholder="在此输入原始代码..."></textarea>
+            </div>
+
+            <!-- 修改后内容编辑器 -->
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">修改后内容</h2>
+                    <button class="btn-icon" id="loadSampleModified" title="加载示例">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                        </svg>
+                    </button>
+                </div>
+                <textarea class="code-editor" id="modifiedEditor" placeholder="在此输入修改后的代码..."></textarea>
+            </div>
+        </div>
+
+        <!-- 差异显示区域 -->
+        <div class="diff-container" id="diffContainer">
+            <div class="diff-header">
+                <h2 class="diff-title">差异对比结果</h2>
+                <div class="diff-stats" id="diffStats"></div>
+            </div>
+            <div class="diff-content" id="diffContent">
+                <div class="empty-state">
+                    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <p class="empty-text">点击"对比差异"按钮查看代码变更</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入库文件 -->
+    <script src="https://cdn.jsdelivr.net/npm/diff/dist/diff.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/diff2html/bundles/js/diff2html-ui.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- 自定义脚本 -->
+    <script src="js/diff-manager.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

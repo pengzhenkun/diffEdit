@@ -1,0 +1,946 @@
+/* ==================== 设计系统 - 极简暗黑风 ==================== */
+:root {
+    /* 颜色系统 - 暗黑主题 */
+    --color-primary: hsl(220, 90%, 56%);
+    --color-primary-hover: hsl(220, 90%, 48%);
+    --color-primary-light: hsla(220, 90%, 56%, 0.1);
+
+    --color-secondary: hsl(220, 15%, 50%);
+    --color-secondary-hover: hsl(220, 15%, 40%);
+
+    --color-success: hsl(142, 71%, 45%);
+    --color-success-light: hsla(142, 71%, 45%, 0.1);
+
+    --color-danger: hsl(0, 84%, 60%);
+    --color-danger-light: hsla(0, 84%, 60%, 0.1);
+
+    --color-warning: hsl(45, 100%, 51%);
+    --color-warning-light: hsla(45, 100%, 51%, 0.1);
+
+    /* 中性色 - 暗黑 */
+    --color-bg: hsl(0, 0%, 4%);
+    --color-surface: hsl(0, 0%, 12%);
+    --color-border: hsl(0, 0%, 16%);
+    --color-text: hsl(0, 0%, 88%);
+    --color-text-secondary: hsl(0, 0%, 63%);
+
+    /* 差异颜色 - 暗黑优化 */
+    --color-diff-add: hsl(142, 71%, 45%);
+    --color-diff-add-bg: hsla(142, 71%, 45%, 0.1);
+    --color-diff-add-line: hsla(142, 71%, 45%, 0.15);
+
+    --color-diff-remove: hsl(0, 84%, 60%);
+    --color-diff-remove-bg: hsla(0, 84%, 60%, 0.1);
+    --color-diff-remove-line: hsla(0, 84%, 60%, 0.15);
+
+    --color-diff-change: hsl(45, 100%, 51%);
+    --color-diff-change-bg: hsla(45, 100%, 51%, 0.1);
+
+    /* 阴影 - 暗黑优化 */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+
+    /* 间距 - 极简优化 */
+    --spacing-xs: 0.125rem;
+    /* 2px */
+    --spacing-sm: 0.25rem;
+    /* 4px */
+    --spacing-md: 0.5rem;
+    /* 8px */
+    --spacing-lg: 0.75rem;
+    /* 12px */
+    --spacing-xl: 1rem;
+    /* 16px */
+    --spacing-2xl: 1.5rem;
+    /* 24px */
+
+    /* 圆角 */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+
+    /* 过渡 */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* 字体 */
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    --font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+}
+
+/* ==================== 基础样式 ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ==================== 布局 ==================== */
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==================== 工具栏 ==================== */
+.toolbar {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--spacing-md) var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.toolbar-left,
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke-width: 2;
+}
+
+/* ==================== 按钮 ==================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: var(--font-sans);
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    background: var(--color-bg);
+    border-color: var(--color-secondary);
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    padding: var(--spacing-xs);
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon:hover {
+    background: var(--color-bg);
+    color: var(--color-primary);
+}
+
+/* ==================== 编辑器容器 ==================== */
+.editor-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    flex: 1;
+}
+
+.editor-panel {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: box-shadow var(--transition-base);
+}
+
+.editor-panel:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.panel-header {
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-surface) 100%);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.code-editor {
+    flex: 1;
+    padding: var(--spacing-lg);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    border: none;
+    outline: none;
+    resize: none;
+    background: var(--color-surface);
+    color: var(--color-text);
+    min-height: 400px;
+}
+
+.code-editor::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 0.6;
+}
+
+/* ==================== 差异显示区域 ==================== */
+.diff-container {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin: 0 var(--spacing-lg) var(--spacing-lg);
+    overflow: hidden;
+}
+
+.diff-header {
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-surface) 100%);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.diff-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.diff-stats {
+    display: flex;
+    gap: var(--spacing-md);
+    font-size: 0.875rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+}
+
+.stat-add {
+    background: var(--color-diff-add-bg);
+    color: var(--color-diff-add);
+}
+
+.stat-remove {
+    background: var(--color-diff-remove-bg);
+    color: var(--color-diff-remove);
+}
+
+.diff-content {
+    padding: var(--spacing-lg);
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+/* ==================== 空状态 ==================== */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-2xl);
+    color: var(--color-text-secondary);
+}
+
+.empty-icon {
+    width: 4rem;
+    height: 4rem;
+    stroke-width: 1.5;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.5;
+}
+
+.empty-text {
+    font-size: 0.875rem;
+}
+
+/* ==================== 全文差异显示样式 ==================== */
+.full-text-diff {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.diff-line {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-xs) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+    transition: background-color var(--transition-fast);
+}
+
+.diff-line:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.line-number {
+    min-width: 50px;
+    padding: 0 var(--spacing-md);
+    text-align: right;
+    color: var(--color-text-secondary);
+    user-select: none;
+    font-size: 0.75rem;
+}
+
+.line-prefix {
+    min-width: 30px;
+    padding: 0 var(--spacing-sm);
+    text-align: center;
+    font-weight: 600;
+    user-select: none;
+}
+
+.line-content {
+    flex: 1;
+    padding: 0 var(--spacing-md) 0 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+/* 未修改的行 */
+.diff-line-unchanged {
+    background: var(--color-surface);
+}
+
+.diff-line-unchanged .line-prefix {
+    color: var(--color-text-secondary);
+}
+
+/* 新增的行 */
+.diff-line-add {
+    background: var(--color-diff-add-bg);
+}
+
+.diff-line-add .line-prefix {
+    color: var(--color-diff-add);
+}
+
+.diff-line-add .line-content {
+    color: var(--color-text);
+}
+
+/* 删除的行 */
+.diff-line-remove {
+    background: var(--color-diff-remove-bg);
+}
+
+.diff-line-remove .line-prefix {
+    color: var(--color-diff-remove);
+}
+
+.diff-line-remove .line-content {
+    color: var(--color-text);
+    opacity: 0.8;
+}
+
+/* 修改的行（合并显示删除和新增）*/
+.diff-line-modified {
+    background: var(--color-diff-change-bg);
+}
+
+.diff-line-modified .line-prefix {
+    color: var(--color-diff-change);
+}
+
+.diff-line-modified .line-content {
+    color: var(--color-text);
+}
+
+/* 修改块容器 */
+.change-block {
+    margin: var(--spacing-md) 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: all var(--transition-base);
+}
+
+.change-block-add {
+    border-left: 4px solid var(--color-diff-add);
+}
+
+.change-block-remove {
+    border-left: 4px solid var(--color-diff-remove);
+}
+
+/* 修改块头部 */
+.change-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.01) 100%);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.change-block-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.change-block-add .change-block-label {
+    color: var(--color-diff-add);
+}
+
+.change-block-remove .change-block-label {
+    color: var(--color-diff-remove);
+}
+
+/* 修改块操作按钮 */
+.change-block-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: var(--font-sans);
+}
+
+.action-btn .icon {
+    width: 0.875rem;
+    height: 0.875rem;
+    stroke-width: 2.5;
+}
+
+.action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.accept-btn:hover {
+    background: var(--color-success);
+    color: white;
+    border-color: var(--color-success);
+}
+
+.reject-btn:hover {
+    background: var(--color-danger);
+    color: white;
+    border-color: var(--color-danger);
+}
+
+.action-btn.active {
+    font-weight: 600;
+}
+
+.accept-btn.active {
+    background: var(--color-success);
+    color: white;
+    border-color: var(--color-success);
+}
+
+.reject-btn.active {
+    background: var(--color-danger);
+    color: white;
+    border-color: var(--color-danger);
+}
+
+/* 修改块状态 */
+.change-accepted {
+    opacity: 0.7;
+    border-color: var(--color-success) !important;
+}
+
+.change-rejected {
+    opacity: 0.5;
+    border-color: var(--color-border) !important;
+}
+
+.change-rejected .diff-line {
+    text-decoration: line-through;
+}
+
+/* ==================== 旧的 diff2html 样式（保留以防需要） ==================== */
+.diff-content .d2h-wrapper {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+/* ==================== 按词标注样式 ==================== */
+.word-add {
+    background: var(--color-diff-add);
+    color: white;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    margin: 0 1px;
+}
+
+.word-remove {
+    background: var(--color-diff-remove);
+    color: white;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    text-decoration: line-through;
+    margin: 0 1px;
+}
+
+.word-unchanged {
+    /* 未修改的词保持正常显示 */
+}
+
+/* 修改块标签样式优化 */
+.change-block-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+/* 修改类型的颜色 */
+.change-block:has(.diff-line-add):not(:has(.diff-line-remove)) {
+    border-left: 4px solid var(--color-diff-add);
+}
+
+.change-block:has(.diff-line-remove):not(:has(.diff-line-add)) {
+    border-left: 4px solid var(--color-diff-remove);
+}
+
+.change-block:has(.diff-line-add):has(.diff-line-remove) {
+    border-left: 4px solid var(--color-warning);
+}
+
+.change-block:has(.diff-line-add):has(.diff-line-remove) .change-block-label {
+    color: var(--color-warning);
+}
+
+/* ==================== 可编辑内容样式 ==================== */
+.editable-content {
+    outline: none;
+    transition: all var(--transition-fast);
+    cursor: text;
+    border-radius: 3px;
+    padding: 2px 4px;
+    margin: -2px -4px;
+}
+
+.editable-content:hover {
+    background: rgba(59, 130, 246, 0.05);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.1);
+}
+
+.editable-content:focus {
+    background: rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+.diff-line-unchanged:has(.editable-content:focus) {
+    background: rgba(59, 130, 246, 0.02);
+}
+
+/* 编辑提示 */
+.diff-line-unchanged:hover::after {
+    content: '✎ 点击编辑';
+    position: absolute;
+    right: var(--spacing-md);
+    font-size: 0.7rem;
+    color: var(--color-text-secondary);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.diff-line-unchanged {
+    position: relative;
+}
+
+.diff-line-unchanged:has(.editable-content:focus)::after {
+    content: '↵ 回车保存 | Esc 取消';
+    opacity: 0.7;
+}
+
+/* ==================== Markdown 渲染样式 ==================== */
+.markdown-body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+}
+
+/* 移除 Markdown 渲染后的多余间距 */
+.markdown-body p,
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6,
+.markdown-body ul,
+.markdown-body ol,
+.markdown-body blockquote,
+.markdown-body pre {
+    margin: 0;
+    padding: 0;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    font-weight: 600;
+    display: inline;
+}
+
+.markdown-body code {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+}
+
+.markdown-body pre {
+    background: rgba(0, 0, 0, 0.03);
+    padding: var(--spacing-xs);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    display: inline-block;
+}
+
+.markdown-body pre code {
+    background: none;
+    padding: 0;
+}
+
+.markdown-body a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.markdown-body a:hover {
+    text-decoration: underline;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+    padding-left: 1.5em;
+    display: inline-block;
+}
+
+.markdown-body li {
+    margin: 0;
+}
+
+.markdown-body blockquote {
+    border-left: 4px solid var(--color-border);
+    padding-left: var(--spacing-sm);
+    color: var(--color-text-secondary);
+    display: inline-block;
+}
+
+.markdown-body strong,
+.markdown-body b {
+    font-weight: 600;
+}
+
+.markdown-body em,
+.markdown-body i {
+    font-style: italic;
+}
+
+/* Markdown 编辑模式 */
+.editable-markdown {
+    cursor: text;
+    transition: all var(--transition-fast);
+}
+
+.editable-markdown:hover {
+    background: rgba(59, 130, 246, 0.05);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.1);
+    border-radius: 3px;
+}
+
+.editing-markdown {
+    background: rgba(59, 130, 246, 0.1) !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3) !important;
+    border-radius: 3px;
+    padding: 2px 4px;
+    font-family: var(--font-mono);
+}
+
+/* 更新编辑提示 */
+.diff-line-unchanged:has(.editable-markdown:not(.editing-markdown)):hover::after {
+    content: '✎ 点击编辑 Markdown';
+}
+
+.diff-line-unchanged:has(.editing-markdown)::after {
+    content: '↵ 回车保存 | Esc 取消';
+    opacity: 0.7;
+}
+
+/* ==================== 响应式优化 ==================== */
+@media (max-width: 768px) {
+    .line-number {
+        min-width: 35px;
+        font-size: 0.7rem;
+    }
+
+    .line-prefix {
+        min-width: 25px;
+    }
+
+    .change-block-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+
+    .change-block-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+.diff-content .d2h-file-header {
+    background: var(--color-bg);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-weight: 600;
+}
+
+.diff-content .d2h-file-wrapper {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.diff-content .d2h-code-line {
+    transition: background-color var(--transition-fast);
+}
+
+.diff-content .d2h-code-line:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.diff-content .d2h-ins {
+    background: var(--color-diff-add-bg) !important;
+}
+
+.diff-content .d2h-ins .d2h-code-line-ctn {
+    background: var(--color-diff-add-bg);
+}
+
+.diff-content .d2h-del {
+    background: var(--color-diff-remove-bg) !important;
+}
+
+.diff-content .d2h-del .d2h-code-line-ctn {
+    background: var(--color-diff-remove-bg);
+}
+
+.diff-content .d2h-code-line-ctn {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-family: var(--font-mono);
+    line-height: 1.6;
+}
+
+.diff-content .d2h-code-line-prefix {
+    padding: 0 var(--spacing-sm);
+    font-weight: 600;
+}
+
+.diff-content .line-num1,
+.diff-content .line-num2 {
+    color: var(--color-text-secondary);
+    user-select: none;
+    min-width: 40px;
+    text-align: right;
+    padding: 0 var(--spacing-sm);
+}
+
+/* 统一视图特定样式 */
+.diff-content .d2h-file-diff {
+    overflow: visible;
+}
+
+.diff-content .d2h-diff-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* 词级别差异高亮 */
+.diff-content .d2h-ins .d2h-change {
+    background: var(--color-diff-add);
+    color: white;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+.diff-content .d2h-del .d2h-change {
+    background: var(--color-diff-remove);
+    color: white;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    text-decoration: line-through;
+}
+
+/* 按行应用按钮 */
+.apply-line-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.75rem;
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    margin-left: var(--spacing-sm);
+    transition: all var(--transition-fast);
+    opacity: 0;
+}
+
+.d2h-code-line:hover .apply-line-btn {
+    opacity: 1;
+}
+
+.apply-line-btn:hover {
+    background: var(--color-primary-hover);
+    transform: scale(1.05);
+}
+
+/* ==================== 滚动条样式 ==================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-secondary);
+}
+
+/* ==================== 响应式设计 ==================== */
+@media (max-width: 1024px) {
+    .editor-container {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ==================== 动画 ==================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.diff-content>* {
+    animation: fadeIn var(--transition-base) ease-out;
+}
